@@ -1,6 +1,7 @@
 """
 MongoDB Database Connection & CRUD Operations
 """
+import streamlit as st
 import os
 from pymongo import MongoClient
 from dotenv import load_dotenv
@@ -9,8 +10,12 @@ from bson import ObjectId
 
 load_dotenv()
 
-MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
-MONGO_DB_NAME = os.getenv("MONGO_DB_NAME", "smart_pharmacy_ai")
+try:
+    MONGO_URI = st.secrets["MONGO_URI"]
+    MONGO_DB_NAME = st.secrets.get("MONGO_DB_NAME", "pharmacy")
+except (FileNotFoundError, KeyError):
+    MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
+    MONGO_DB_NAME = os.getenv("MONGO_DB_NAME", "smart_pharmacy_ai")
 
 _client = None
 _db = None
